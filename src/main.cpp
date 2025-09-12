@@ -1,18 +1,19 @@
 #include <Arduino.h>
 
-const int trigPin = 6; // Pin number for the trigger
-const int echoPin = 5; // Pin number for the echo
-const int buzzerPin = 8; // Pin number for the vibration motor
-const int vibrationMotorPin = 9; // Pin number for the vibration motor
+const int trigPin = 6;
+const int echoPin = 5;
+const int buzzerPin = 8;
+const int vibrationMotorPin = 9;
 const int vibrationMotorPin2 = 10;
 
 void setup() {
   // put your setup code here, to run once:
-  pinMode(trigPin, OUTPUT);  
-  pinMode(buzzerPin, OUTPUT);  
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  pinMode(buzzerPin, OUTPUT);
   pinMode(vibrationMotorPin, OUTPUT);
-	pinMode(echoPin, INPUT);  
-	Serial.begin(9600);  
+  pinMode(vibrationMotorPin2, OUTPUT);
+  Serial.begin(9600);
 }
 
 void loop() {
@@ -28,12 +29,13 @@ void loop() {
   float distance = (duration*.0343)/2;
   Serial.print("Distance: ");
   Serial.println(distance);
+
   if (distance < 50) {
-    tone(buzzerPin, 1000); 
+    tone(buzzerPin, 1000);
     digitalWrite(vibrationMotorPin, HIGH);
     digitalWrite(vibrationMotorPin2, HIGH);
   } else if (distance < 100) {
-    tone(buzzerPin, 750); 
+    tone(buzzerPin, 750);
     digitalWrite(vibrationMotorPin, HIGH);
     digitalWrite(vibrationMotorPin2, HIGH);
   } else if (distance < 200) {
@@ -41,8 +43,9 @@ void loop() {
     digitalWrite(vibrationMotorPin, HIGH);
     digitalWrite(vibrationMotorPin2, LOW);
   } else {
-    noTone(buzzerPin); 
+    noTone(buzzerPin);
     digitalWrite(vibrationMotorPin, LOW);
     digitalWrite(vibrationMotorPin2, LOW);
   }
+  
 }
